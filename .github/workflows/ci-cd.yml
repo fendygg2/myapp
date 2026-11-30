@@ -42,7 +42,8 @@ jobs:
         run: podman save -o image.tar $LOCAL_IMAGE 
  
       - name: Scan kerentanan (Trivy) 
-        uses: aquasecurity/trivy-action@master
+        uses: aquasecurity/trivy-action@master 
+        with: 
           input: image.tar 
           severity: CRITICAL,HIGH 
           exit-code: "1" 
