@@ -74,8 +74,7 @@ jobs:
         env: 
           DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }} 
         run: | 
-          echo "$DOCKERHUB_TOKEN" | podman login docker.io \ 
-            -u ${{ vars.DOCKERHUB_USERNAME }} --password-stdin 
+          echo "$DOCKERHUB_TOKEN" | podman login docker.io -u ${{ vars.DOCKERHUB_USERNAME }} --password-stdin 
  
       - name: Beri tag dan push 
         run: | 
